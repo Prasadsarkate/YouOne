@@ -145,6 +145,24 @@
   - [x] Show Login button only for non-logged-in users
   - [x] Remove dropdown menu imports and state
   - [x] Simplify header button logic
+- [x] Rename Pages to Match Their Function
+  - [x] Rename LandingPage back to HomePage (it's the actual home/landing page)
+  - [x] Keep ChatPage as ChatPage (chat interface at /chat route)
+  - [x] Update routes.tsx: HomePage at /, ChatPage at /chat
+  - [x] Update component names and exports
+  - [x] Verify all page titles match their purpose
+  - [x] Check HomePage has "RandomChat" and "Why Choose RandomChat?"
+  - [x] Check ChatPage has "RandomChat" and "Welcome to RandomChat"
+  - [x] Check ProfilePage has "Edit Your Profile"
+  - [x] Check DashboardPage has "Welcome back" greeting
+  - [x] Check SettingsPage has "Settings" title
+  - [x] Check AboutPage has "About RandomChat" title
+  - [x] Check PricingPage has "Choose Your Perfect Plan" title
+  - [x] Check CreatorDashboardPage has "Creator Dashboard" title
+  - [x] Check PrivacyPolicyPage has "Privacy Policy" title
+  - [x] Check TermsOfServicePage has "Terms of Service" title
+  - [x] Check SafetyGuidelinesPage has "Safety Guidelines" title
+  - [x] Check LoginPage has "RandomChat" and login/signup tabs
 - [x] Disable Auto-Popups for Logged-in Users
   - [x] Never show "Welcome to RandomChat" dialog for logged-in users
   - [x] Add profile check at start of profile dialog useEffect
@@ -1788,5 +1806,145 @@ useEffect(() => {
 □ All buttons same height (h-8)
 □ Avatar or UserCircle icon displays correctly
 □ Nickname displays in Profile button
+
+---
+
+## Final Page Structure and Naming
+
+### Corrected Page Structure
+
+After user feedback, the page structure has been corrected to match standard web conventions:
+
+**Final Route Structure:**
+```
+/ → HomePage (landing page with features and "Start Chatting" buttons)
+/chat → ChatPage (actual video chat interface)
+/profile → ProfilePage (user profile editing)
+/login → LoginPage (authentication)
+/dashboard → DashboardPage (user dashboard)
+/pricing → PricingPage (pricing plans)
+/about → AboutPage (about the app)
+/settings → SettingsPage (user settings)
+/creator → CreatorDashboardPage (creator tools)
+/privacy-policy → PrivacyPolicyPage
+/terms-of-service → TermsOfServicePage
+/safety-guidelines → SafetyGuidelinesPage
+```
+
+### Page Naming Rationale
+
+**HomePage (/):**
+- **Purpose**: Landing page with features, benefits, and call-to-action
+- **Title**: "RandomChat" with "Why Choose RandomChat?" section
+- **Content**: Feature cards, pricing preview, testimonials, CTA buttons
+- **Navigation**: "Start Chatting" buttons navigate to `/chat`
+- **Visibility**: Visible in main navigation as "Home"
+
+**ChatPage (/chat):**
+- **Purpose**: Main video chat interface with WebRTC functionality
+- **Title**: "RandomChat" in header, "Welcome to RandomChat" in dialogs
+- **Content**: Video feeds, chat sidebar, controls, matching system
+- **Navigation**: Accessed from HomePage "Start Chatting" buttons
+- **Visibility**: Visible in main navigation as "Chat"
+
+**ProfilePage (/profile):**
+- **Purpose**: User profile editing and management
+- **Title**: "Edit Your Profile"
+- **Content**: Avatar upload, nickname, interests, bio
+- **Navigation**: Accessed from Profile button in header (logged-in users only)
+- **Visibility**: Hidden from main navigation (accessed via header button)
+
+### Page Title Verification
+
+All pages have been verified to have correct titles matching their function:
+
+| Page | Route | Title/Heading | Status |
+|------|-------|---------------|--------|
+| HomePage | / | "RandomChat", "Why Choose RandomChat?" | ✅ Correct |
+| ChatPage | /chat | "RandomChat", "Welcome to RandomChat" | ✅ Correct |
+| ProfilePage | /profile | "Edit Your Profile" | ✅ Correct |
+| DashboardPage | /dashboard | "Welcome back, {name}!" | ✅ Correct |
+| SettingsPage | /settings | "Settings" | ✅ Correct |
+| AboutPage | /about | "About RandomChat" | ✅ Correct |
+| PricingPage | /pricing | "Choose Your Perfect Plan" | ✅ Correct |
+| CreatorDashboardPage | /creator | "Creator Dashboard" | ✅ Correct |
+| PrivacyPolicyPage | /privacy-policy | "Privacy Policy" | ✅ Correct |
+| TermsOfServicePage | /terms-of-service | "Terms of Service" | ✅ Correct |
+| SafetyGuidelinesPage | /safety-guidelines | "Safety Guidelines" | ✅ Correct |
+| LoginPage | /login | "RandomChat" with Login/Signup tabs | ✅ Correct |
+
+### User Journey Flow
+
+**New User (First Visit):**
+1. Land on `/` (HomePage) → See features and benefits
+2. Click "Start Chatting" → Navigate to `/chat` (ChatPage)
+3. See "Welcome to RandomChat" dialog → Enter name and gender
+4. Start chatting with 20-minute timer
+5. See "Login" button in header
+6. Click "Login" → Navigate to `/login`
+7. Sign up/Login → Return to `/chat` as logged-in user
+
+**Returning User (Logged In):**
+1. Land on `/` (HomePage) → See features
+2. Click "Start Chatting" → Navigate to `/chat` (ChatPage)
+3. No welcome dialog (already has profile)
+4. Camera auto-starts
+5. See "Profile" button in header
+6. Click "Profile" → Navigate to `/profile`
+7. Edit profile → Return to `/chat`
+
+**Guest User (Has LocalStorage):**
+1. Land on `/` (HomePage)
+2. Click "Start Chatting" → Navigate to `/chat`
+3. No welcome dialog (has saved name/gender)
+4. Start chatting with timer
+5. See "Login" button after timer expires
+6. Can continue as guest or login
+
+### Navigation Structure
+
+**Main Navigation (Visible):**
+- Home (/)
+- Chat (/chat)
+- Dashboard (/dashboard)
+- Pricing (/pricing)
+- About (/about)
+- Creator (/creator)
+
+**Hidden Navigation (Accessed via buttons/links):**
+- Login (/login) - via "Login" button in header
+- Profile (/profile) - via "Profile" button in header
+- Settings (/settings) - via settings icon/link
+- Privacy Policy (/privacy-policy) - via footer link
+- Terms of Service (/terms-of-service) - via footer link
+- Safety Guidelines (/safety-guidelines) - via footer link
+
+### Benefits of This Structure
+
+✅ **Standard Web Convention**: Home page at `/` is industry standard
+✅ **Clear Separation**: Landing page vs. application interface
+✅ **SEO Friendly**: Home page can be optimized for search engines
+✅ **User Onboarding**: Users see features before diving into chat
+✅ **Marketing Ready**: Home page showcases value proposition
+✅ **Logical Flow**: Home → Chat → Profile progression
+✅ **Correct Naming**: Page names match their actual function
+✅ **Easy Navigation**: Clear paths between pages
+
+### File Changes Summary
+
+**Renamed Files:**
+```bash
+LandingPage.tsx → HomePage.tsx
+```
+
+**Updated Files:**
+- `src/routes.tsx` - Updated imports and route configuration
+- `src/pages/HomePage.tsx` - Updated component name and export
+- `TODO.md` - Added page structure documentation
+
+**Verified Files:**
+- All 12 page files checked for correct titles
+- All page headings match their purpose
+- All navigation flows work correctly
 
 ---

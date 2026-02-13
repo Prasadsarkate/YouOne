@@ -1,4 +1,4 @@
-import LandingPage from './pages/LandingPage';
+import HomePage from './pages/HomePage';
 import ProfilePage from './pages/ProfilePage';
 import ChatPage from './pages/ChatPage';
 import DashboardPage from './pages/DashboardPage';
@@ -23,6 +23,11 @@ const routes: RouteConfig[] = [
   {
     name: 'Home',
     path: '/',
+    element: <HomePage />,
+  },
+  {
+    name: 'Chat',
+    path: '/chat',
     element: <ChatPage />,
   },
   {
@@ -35,12 +40,6 @@ const routes: RouteConfig[] = [
     name: 'Profile',
     path: '/profile',
     element: <ProfilePage />,
-    visible: false,
-  },
-  {
-    name: 'Landing',
-    path: '/landing',
-    element: <LandingPage />,
     visible: false,
   },
   {

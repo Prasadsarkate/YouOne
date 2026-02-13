@@ -24,7 +24,7 @@ import {
 import MatchingPreferences from '@/components/matching/MatchingPreferences';
 import { useMatching } from '@/contexts/MatchingContext';
 
-const LandingPage: React.FC = () => {
+const HomePage: React.FC = () => {
   const navigate = useNavigate();
   const { preferences, setPreferences } = useMatching();
   const [showPreferencesDialog, setShowPreferencesDialog] = useState(false);
@@ -462,4 +462,4 @@ const LandingPage: React.FC = () => {
   );
 };
 
-export default LandingPage;
+export default HomePage;
