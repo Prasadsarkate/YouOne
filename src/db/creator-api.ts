@@ -354,3 +354,106 @@ export const updatePayoutStatus = async (
   if (error) throw error;
   return data;
 };
+
+// ============================================================================
+// CREATOR APPLICATIONS
+// ============================================================================
+
+/**
+ * Submit creator application
+ */
+export const submitCreatorApplication = async (application: {
+  user_id: string;
+  bio: string;
+  social_links: Record<string, string>;
+  verification_video_url: string;
+  terms_accepted: boolean;
+}) => {
+  const { data, error } = await supabase
+    .from('creator_applications')
+    .insert(application)
+    .select()
+    .single();
+
+  if (error) throw error;
+  return data;
+};
+
+/**
+ * Get user's creator application
+ */
+export const getUserCreatorApplication = async (userId: string) => {
+  const { data, error } = await supabase
+    .from('creator_applications')
+    .select('*')
+    .eq('user_id', userId)
+    .maybeSingle();
+
+  if (error) throw error;
+  return data;
+};
+
+/**
+ * Update creator subscription price
+ */
+export const updateCreatorSubscriptionPrice = async (
+  userId: string,
+  price: number
+) => {
+  const { data, error } = await supabase
+    .from('creator_profiles')
+    .update({ subscription_price: price })
+    .eq('user_id', userId)
+    .select()
+    .single();
+
+  if (error) throw error;
+  return data;
+};
+
+/**
+ * Get creator's subscribers with profile info
+ */
+export const getCreatorSubscribersWithProfiles = async (creatorUserId: string) => {
+  const { data, error } = await supabase
+    .from('subscriptions')
+    .select(`
+      *,
+      profiles:subscriber_id (
+        nickname,
+        avatar_url,
+        email
+      )
+    `)
+    .eq('creator_id', creatorUserId)
+    .eq('status', 'active')
+    .order('started_at', { ascending: false });
+
+  if (error) throw error;
+  return data;
+};
+
+/**
+ * Request payout
+ */
+export const requestPayout = async (
+  creatorId: string,
+  amount: number,
+  paymentMethod: string,
+  paymentDetails: Record<string, unknown>
+) => {
+  const { data, error } = await supabase
+    .from('payout_requests')
+    .insert({
+      creator_id: creatorId,
+      amount,
+      payment_method: paymentMethod,
+      payment_details: paymentDetails,
+      status: 'pending'
+    })
+    .select()
+    .single();
+
+  if (error) throw error;
+  return data;
+};

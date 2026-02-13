@@ -10,6 +10,10 @@ import PrivacyPolicyPage from './pages/PrivacyPolicyPage';
 import TermsOfServicePage from './pages/TermsOfServicePage';
 import SafetyGuidelinesPage from './pages/SafetyGuidelinesPage';
 import LoginPage from './pages/LoginPage';
+import AdminDashboardPage from './pages/admin/AdminDashboardPage';
+import AdminUsersPage from './pages/admin/AdminUsersPage';
+import AdminCreatorApplicationsPage from './pages/admin/AdminCreatorApplicationsPage';
+import AdminRoute from './components/auth/AdminRoute';
 import type { ReactNode } from 'react';
 
 interface RouteConfig {
@@ -84,6 +88,25 @@ const routes: RouteConfig[] = [
     name: 'Safety Guidelines',
     path: '/safety-guidelines',
     element: <SafetyGuidelinesPage />,
+    visible: false,
+  },
+  // Admin Routes (Protected)
+  {
+    name: 'Admin Dashboard',
+    path: '/admin',
+    element: <AdminRoute><AdminDashboardPage /></AdminRoute>,
+    visible: false,
+  },
+  {
+    name: 'Admin Users',
+    path: '/admin/users',
+    element: <AdminRoute><AdminUsersPage /></AdminRoute>,
+    visible: false,
+  },
+  {
+    name: 'Admin Creator Applications',
+    path: '/admin/creator-applications',
+    element: <AdminRoute><AdminCreatorApplicationsPage /></AdminRoute>,
     visible: false,
   },
 ];

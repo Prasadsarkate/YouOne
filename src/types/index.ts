@@ -5,7 +5,7 @@ export interface Option {
   withCount?: boolean;
 }
 
-export type UserRole = 'user' | 'admin';
+export type UserRole = 'user' | 'creator' | 'admin';
 
 export interface Profile {
   id: string;

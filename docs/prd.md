@@ -6,7 +6,7 @@
 Random Video Chat
 
 ### 1.2 Application Description
-A modern, privacy-first random video chat web application that enables anonymous peer-to-peer video conversations. Users can create profiles, join instantly, and engage in video/audio communication with built-in privacy and safety controls. The application supports both one-on-one random chat and group chat modes, with a complete multi-page structure including user accounts, creator accounts, and premium subscription features. New users can chat freely for 20 minutes or 5-10 matches before mandatory login is required.
+A modern, privacy-first random video chat web application that enables anonymous peer-to-peer video conversations. Users can create profiles, join instantly, and engage in video/audio communication with built-in privacy and safety controls. The application supports both one-on-one random chat and group chat modes, with a complete multi-page structure including user accounts, creator accounts, premium subscription features, comprehensive admin panel, and creator program with verification system. New users can chat freely for 20 minutes or 5-10 matches before mandatory login is required.
 
 ## 2. Application Pages Structure
 
@@ -47,9 +47,10 @@ A modern, privacy-first random video chat web application that enables anonymous
 - Safety First banner (auto-dismiss after 5-6 seconds)
 
 ### 2.4 Chat Page
-- Main video chat interface (previously the entire application)
+- Main video chat interface
 - Video display area with local and remote feeds
 - Interest tags display below user's video during chat
+- Verified Creator badge display (blue/gold badge) during video chats for approved creators
 - Side-chat overlay panel with interactive GIF actions
 - Gender Filter section positioned above the Start button:
   - Three filter options: Male, Female, Both
@@ -75,6 +76,7 @@ A modern, privacy-first random video chat web application that enables anonymous
 - Account settings
 - Subscription status
 - Privacy settings
+- Join Creator Program button (visible for eligible users)
 - Professional footer with links to Privacy Policy, Terms of Service, and Safety Guidelines
 - Safety First banner (auto-dismiss after 5-6 seconds)
 
@@ -83,6 +85,8 @@ A modern, privacy-first random video chat web application that enables anonymous
 - Nickname setting field
 - Interests/tags input and management
 - Profile information display
+- Verified Creator badge display (blue/gold badge) for approved creators
+- Subscribe button (visible when viewing creator profiles)
 - Edit profile button
 - Save changes button
 - Professional footer with links to Privacy Policy, Terms of Service, and Safety Guidelines
@@ -91,10 +95,18 @@ A modern, privacy-first random video chat web application that enables anonymous
 ### 2.7 Creator Dashboard
 - Creator profile management
 - Content creation tools
+- Set monthly subscription price interface
+- Active subscribers list display
+- Earnings overview:
+  - Total revenue display
+  - Platform commission (10%) deduction display
+  - Net earnings (90%) display
+- Request Payout button
 - Analytics and statistics
 - Monetization options
 - Subscriber management
-- Paid Subscription management interface (hidden/inactive)
+- Locked content management for subscribers
+- Private video call scheduling for subscribers
 - Professional footer with links to Privacy Policy, Terms of Service, and Safety Guidelines
 - Safety First banner (auto-dismiss after 5-6 seconds)
 
@@ -158,6 +170,76 @@ A modern, privacy-first random video chat web application that enables anonymous
 - Consequences for violations
 - Professional footer with links to Privacy Policy, Terms of Service, and Safety Guidelines
 
+### 2.15 Creator Program Onboarding Pages
+
+#### 2.15.1 Creator Terms & Conditions Page
+- Professional Terms & Conditions specific to Creator Program
+- Accept checkbox for agreement
+- Continue button (enabled only after acceptance)
+- Cancel/Back button
+- Professional footer with links to Privacy Policy, Terms of Service, and Safety Guidelines
+
+#### 2.15.2 Creator Application Form Page
+- Social media links input fields (Instagram, YouTube, Twitter, etc.)
+- Bio/description textarea
+- Additional information fields
+- Next button to proceed to verification
+- Professional footer with links to Privacy Policy, Terms of Service, and Safety Guidelines
+
+#### 2.15.3 Live Verification Video Page
+- Camera access request and activation
+- Live video preview with timestamp and date overlay
+- 30-second recording timer
+- Start Recording button
+- Stop Recording button
+- Submit Application button
+- Retake option
+- Professional footer with links to Privacy Policy, Terms of Service, and Safety Guidelines
+
+### 2.16 Admin Panel Pages (Accessible only to admin roles)
+
+#### 2.16.1 Admin Dashboard
+- Total users count display
+- Active premium members count display
+- Total revenue display
+- Pending creator applications count display
+- Quick access navigation to all admin sections
+- Professional footer with links to Privacy Policy, Terms of Service, and Safety Guidelines
+
+#### 2.16.2 User Management Page
+- Complete user list table with search and filter options
+- User details display (name, email, role, status, join date)
+- Role change functionality (User to Admin/Creator)
+- Ban user button with confirmation
+- Suspend user button with confirmation
+- User activity logs
+- Professional footer with links to Privacy Policy, Terms of Service, and Safety Guidelines
+
+#### 2.16.3 Premium Management Page
+- Premium subscribers table showing:
+  - User name
+  - Plan purchased
+  - Price paid
+  - Purchase date
+  - Expiry date
+  - Status
+- Manual price adjustment interface for plans
+- Search and filter options
+- Export data functionality
+- Professional footer with links to Privacy Policy, Terms of Service, and Safety Guidelines
+
+#### 2.16.4 Creator Approval System Page
+- Pending creator applications list
+- Application details view:
+  - Applicant information
+  - Social media links
+  - Bio
+  - Verification video playback with timestamp
+- Approve button
+- Reject button with reason input
+- Application history and status tracking
+- Professional footer with links to Privacy Policy, Terms of Service, and Safety Guidelines
+
 ## 3. Core Features
 
 ### 3.1 Guest Session Management
@@ -196,6 +278,7 @@ A modern, privacy-first random video chat web application that enables anonymous
 - Account management
 - Login/logout functionality
 - Guest mode option with time and match limitations
+- Role-based access control (User, Creator, Admin)
 
 ### 3.4 Profile Management
 - Avatar upload functionality
@@ -203,6 +286,7 @@ A modern, privacy-first random video chat web application that enables anonymous
 - Interests/tags input and management
 - Interest tags display below user's video during chat sessions
 - Profile information editing and saving
+- Verified Creator badge display for approved creators
 
 ### 3.5 Creator Account System
 - Separate creator registration
@@ -210,11 +294,118 @@ A modern, privacy-first random video chat web application that enables anonymous
 - Content creation capabilities
 - Monetization tools
 - Analytics dashboard
-- Paid Subscription feature (hidden/inactive structure)
+- Subscription pricing management
+- Subscriber list management
+- Earnings tracking and payout requests
+- Locked content and private video call features for subscribers
 
-### 3.6 Chat Modes
+### 3.6 Creator Program & Verification System
 
-#### 3.6.1 Duo Chat Mode (One-on-One)
+#### 3.6.1 Join Creator Program
+- Join Creator Program button visible in user profile for eligible users
+- Multi-step onboarding flow:
+  1. Terms & Conditions acceptance page
+  2. Application form with social links and bio
+  3. Live verification video recording (30 seconds)
+- Camera integration for live video recording
+- Timestamp and date overlay on verification video
+- Application submission to admin for review
+
+#### 3.6.2 Verification Badge
+- Blue/gold Verified Creator badge awarded upon admin approval
+- Badge displayed on creator profile page
+- Badge displayed during video chats
+- Badge visible to all users viewing creator content
+
+### 3.7 Admin Panel System
+
+#### 3.7.1 Admin Dashboard
+- Secure access restricted to admin roles only
+- Real-time statistics display:
+  - Total users count
+  - Active premium members count
+  - Total revenue
+  - Pending creator applications count
+- Quick navigation to all admin management sections
+
+#### 3.7.2 User Management
+- View all registered users in searchable table
+- User details display (name, email, role, status, registration date)
+- Role modification functionality:
+  - Change User to Admin
+  - Change User to Creator
+  - Change Creator to User
+- Ban user functionality with confirmation dialog
+- Suspend user functionality with duration selection
+- User activity and action logs
+
+#### 3.7.3 Premium Management
+- Premium subscribers table with complete transaction details:
+  - User information
+  - Plan name
+  - Price paid
+  - Purchase date
+  - Expiry date
+  - Payment status
+- Manual price adjustment for premium plans
+- Search and filter by user, plan, date range
+- Export functionality for reports
+
+#### 3.7.4 Creator Approval System
+- Dedicated section for reviewing creator applications
+- Application details view:
+  - Applicant personal information
+  - Social media links verification
+  - Bio and additional information
+  - Verification video playback with timestamp overlay
+- Approve button to grant creator status and verified badge
+- Reject button with reason input field
+- Application status tracking (Pending, Approved, Rejected)
+- Notification system to inform applicants of decision
+
+#### 3.7.5 Security & Access Control
+- Admin-only URL protection (/admin)
+- Automatic redirection for non-admin users attempting to access admin panel
+- Secure authentication and authorization checks
+- Activity logging for all admin actions
+
+### 3.8 Subscription & Monetization System
+
+#### 3.8.1 Creator Subscription Pricing
+- Creators can set their own monthly subscription price
+- Price management interface in Creator Dashboard
+- Currency support (configurable)
+- Price change history tracking
+
+#### 3.8.2 User Subscription Flow
+- Subscribe button visible on creator profiles
+- Subscription payment processing
+- Revenue split logic:
+  - 90% to Creator's wallet
+  - 10% to Admin's wallet (platform commission)
+- Subscription status tracking (Active, Expired, Cancelled)
+- Auto-renewal functionality
+
+#### 3.8.3 Creator Earnings & Payouts
+- Earnings dashboard showing:
+  - Total revenue
+  - Platform commission (10%)
+  - Net earnings (90%)
+  - Pending payout amount
+  - Paid out amount
+- Request Payout button for withdrawal
+- Payout request processing by admin
+- Transaction history and records
+
+#### 3.8.4 Locked Content & Private Calls
+- Creators can offer locked content to subscribers only
+- Private video call scheduling for subscribers
+- Access control based on subscription status
+- Subscriber-only features and benefits
+
+### 3.9 Chat Modes
+
+#### 3.9.1 Duo Chat Mode (One-on-One)
 - Default mode for random video chat
 - Connects only two users at a time
 - Skip button connects to a new single user only
@@ -222,7 +413,7 @@ A modern, privacy-first random video chat web application that enables anonymous
 - Clear visual indication when Duo Chat mode is active
 - Available for both guest and logged-in users (subject to guest limitations)
 
-#### 3.6.2 Group Chat Mode
+#### 3.9.2 Group Chat Mode
 - Separate mode accessible via dedicated Group Chat button
 - Users can share unique room IDs to join the same group session
 - Multiple users can connect in the same video chat room
@@ -231,21 +422,22 @@ A modern, privacy-first random video chat web application that enables anonymous
 - Clear visual indication when Group Chat mode is active
 - Available for both guest and logged-in users (subject to guest limitations)
 
-### 3.7 Video Communication
+### 3.10 Video Communication
 - Peer-to-peer video and audio connection using WebRTC
 - Low-latency real-time communication
 - Split-screen video layout (Duo mode)
 - Multi-user video grid layout (Group mode)
 - Interest tags displayed below user's video feed
+- Verified Creator badge displayed during video chats
 - All basic video features FREE for logged-in users
 
-### 3.8 Connection Management
+### 3.11 Connection Management
 - Skip button correctly disconnects current user and connects to only one new user
 - Prevents multiple users from connecting simultaneously in Duo mode
 - Proper session cleanup when user skips or disconnects
 - Match counter increments with each new connection for guest users
 
-### 3.9 Privacy & Safety Controls
+### 3.12 Privacy & Safety Controls
 - Safety First banner displayed on key pages (Home, Profile Creation, Login/Signup, Chat, User Dashboard, Creator Dashboard, Profile Page)
 - Banner auto-dismisses after 5-6 seconds upon page load
 - Blur Video toggle button
@@ -264,7 +456,7 @@ A modern, privacy-first random video chat web application that enables anonymous
 - Block user functionality with immediate effect
 - Privacy settings management
 
-### 3.10 Text Chat
+### 3.13 Text Chat
 - Side-chat overlay with clean chat bubble design
 - Real-time text messaging
 - Message filtering for inappropriate content
@@ -278,7 +470,7 @@ A modern, privacy-first random video chat web application that enables anonymous
   - Other unique animated actions
 - All basic text chat features FREE for logged-in users
 
-### 3.11 Gender Filter Feature
+### 3.14 Gender Filter Feature
 - Gender filter options positioned above the Start button
 - Three filter choices:
   - Male (Premium feature with PRO or Gold badge)
@@ -296,14 +488,14 @@ A modern, privacy-first random video chat web application that enables anonymous
   - Close or dismiss option
 - Premium users can use all gender filter options without restrictions
 
-### 3.12 Interests and Language Matching
+### 3.15 Interests and Language Matching
 - Interests input field on homepage for keyword entry (e.g., Gaming, Music)
 - Language dropdown selector on homepage for language preference selection
 - Matching algorithm prioritizes connecting users with similar interests
 - Matching algorithm prioritizes connecting users with the same language preference
 - Interest-based and language-based matching logic integrated into user connection system
 
-### 3.13 Premium Features
+### 3.16 Premium Features
 - Ad-free experience
 - Priority matching
 - Gender-specific filtering (Male/Female options)
@@ -313,18 +505,7 @@ A modern, privacy-first random video chat web application that enables anonymous
 - Enhanced profile customization
 - Exclusive creator tools
 
-### 3.14 Paid Subscription Feature for Female Creators (Hidden/Inactive)
-- UI structure for subscription price setting (e.g., 100 INR)
-- Database schema for storing subscription pricing
-- Commission calculation logic (10% platform fee)
-- Payment transaction structure
-- Subscription purchase flow interface
-- Revenue tracking and reporting structure
-- Creator earnings dashboard component
-- Admin commission tracking interface
-- Note: This feature is built but not activated in the current version
-
-### 3.15 User Interface Elements
+### 3.17 User Interface Elements
 - Status indicators:
   - Real-time active user count
   - Searching status
@@ -344,11 +525,14 @@ A modern, privacy-first random video chat web application that enables anonymous
 - Gender filter component with premium badges
 - Interests input field component on homepage
 - Language dropdown selector component on homepage
+- Verified Creator badge component (blue/gold)
+- Subscribe button component on creator profiles
 
-### 3.16 Navigation
+### 3.18 Navigation
 - Top navigation bar with menu items
 - Breadcrumb navigation
 - Quick access sidebar
+- Admin panel navigation (admin-only)
 - Professional footer navigation with links to:
   - Privacy Policy
   - Terms of Service
@@ -374,7 +558,10 @@ A modern, privacy-first random video chat web application that enables anonymous
 - Professional modal design for Mandatory Login Popup
 - Confirmation dialog design for Block functionality
 - Premium badge styling (PRO or Gold) for gender filter options
+- Verified Creator badge styling (blue/gold) with professional appearance
 - Subtle timer and match counter display for guest users
+- Admin panel professional dashboard design
+- Creator onboarding flow modern interface design
 
 ### 4.2 Visual Design Elements
 - Rounded corners (16px) applied to video windows
@@ -388,16 +575,22 @@ A modern, privacy-first random video chat web application that enables anonymous
 - Clear visual feedback for Block action
 - Interest tags styled as badges or chips below video feeds
 - Premium badges (PRO or Gold) styled with gradient or metallic effect
+- Verified Creator badge styled with blue/gold gradient or metallic effect
 - Gender filter buttons with distinct styling for premium vs free options
 - Interests input field styled with modern text input design
 - Language dropdown styled with modern select/dropdown design
 - Timer display styled as subtle countdown indicator
 - Match counter styled as subtle numeric indicator
+- Subscribe button styled with prominent call-to-action design
+- Admin panel dashboard cards with statistics visualization
+- Creator application review interface with video player styling
+- Timestamp overlay styling on verification videos
 
 ### 4.3 Layout Components
 - Responsive navigation header
 - Video display area with 16px rounded corners and subtle shadows (Chat Page)
 - Interest tags display area positioned below video feeds
+- Verified Creator badge display positioned on profile and during video chats
 - Gender filter component positioned above Start button with three options
 - Interests input field component on homepage
 - Language dropdown selector component on homepage
@@ -415,13 +608,21 @@ A modern, privacy-first random video chat web application that enables anonymous
 - Dashboard widgets
 - Form layouts with gender selection
 - Profile page layout with avatar upload, nickname field, and interests/tags management
+- Subscribe button component on creator profiles
 - Card-based content display
 - Modal dialogs for actions
 - Professional footer with organized link sections
 - Safety First banner component (auto-dismiss after 5-6 seconds)
 - Bottom navigation bar for mobile responsive layout
 - Legal pages layout (Privacy Policy, Terms of Service, Safety Guidelines)
-- Paid Subscription management interface (hidden/inactive)
+- Creator onboarding flow layout (Terms, Form, Video Recording)
+- Admin panel dashboard layout with statistics cards
+- Admin user management table layout
+- Admin premium management table layout
+- Admin creator approval interface layout
+- Creator Dashboard earnings display layout
+- Creator subscription pricing management interface
+- Creator subscriber list table layout
 
 ## 5. Technical Implementation
 
@@ -436,6 +637,7 @@ A modern, privacy-first random video chat web application that enables anonymous
 - User authentication with Google (OSS Google login method)
 - Email-based authentication with email and password
 - User authorization and session management
+- Role-based access control (User, Creator, Admin)
 - Guest session management with browser session storage
 - Session timer implementation (20-minute countdown)
 - Match counter implementation (5-10 matches tracking)
@@ -487,36 +689,167 @@ A modern, privacy-first random video chat web application that enables anonymous
 - Session timer countdown and display
 - Match counter increment and display
 - Mandatory Login Popup modal functionality
-- Paid Subscription database structure and UI (hidden/inactive)
+- Verified Creator badge rendering on profiles and during video chats
+- Subscribe button functionality on creator profiles
+- Creator Program onboarding flow:
+  - Terms & Conditions acceptance logic
+  - Application form submission
+  - Camera access and live video recording (30 seconds)
+  - Timestamp and date overlay on video
+  - Video upload and storage
+- Admin panel access control and redirection
+- Admin dashboard statistics calculation and display
+- Admin user management:
+  - User list retrieval and display
+  - Role change functionality
+  - Ban user functionality
+  - Suspend user functionality
+- Admin premium management:
+  - Premium subscribers list display
+  - Manual price adjustment for plans
+- Admin creator approval system:
+  - Pending applications retrieval
+  - Application details display
+  - Verification video playback
+  - Approve/Reject functionality
+  - Notification to applicants
+- Creator subscription pricing management
+- Creator subscriber list display
+- Creator earnings calculation (90% of revenue)
+- Platform commission calculation (10% of revenue)
+- Creator payout request functionality
+- Subscription payment processing
+- Revenue split logic implementation
+- Locked content access control for subscribers
+- Private video call scheduling for subscribers
 
-### 5.3 Database Schema for Paid Subscription Feature (Hidden/Inactive)
-- Creator Subscription Pricing table:
-  - creator_id (foreign key)
-  - subscription_price (decimal)
-  - currency (string, e.g., INR)
-  - is_active (boolean)
-  - created_at (timestamp)
-  - updated_at (timestamp)
-- Subscription Transactions table:
-  - transaction_id (primary key)
-  - user_id (foreign key)
-  - creator_id (foreign key)
-  - subscription_price (decimal)
-  - platform_commission (decimal, calculated as 10%)
-  - creator_earnings (decimal, calculated as 90%)
-  - payment_status (string)
-  - transaction_date (timestamp)
-- Creator Earnings table:
-  - creator_id (foreign key)
-  - total_earnings (decimal)
-  - pending_payout (decimal)
-  - paid_out (decimal)
-  - last_updated (timestamp)
-- Admin Commission Tracking table:
-  - admin_id (foreign key)
-  - total_commission (decimal)
-  - commission_from_transaction_id (foreign key)
-  - recorded_at (timestamp)
+### 5.3 Database Schema
+
+#### 5.3.1 Users Table
+- user_id (primary key)
+- email (unique)
+- password_hash
+- name
+- gender
+- avatar_url
+- bio
+- interests (array or JSON)
+- role (User, Creator, Admin)
+- is_verified_creator (boolean)
+- is_banned (boolean)
+- is_suspended (boolean)
+- suspension_end_date (timestamp)
+- created_at (timestamp)
+- updated_at (timestamp)
+
+#### 5.3.2 Creator Applications Table
+- application_id (primary key)
+- user_id (foreign key)
+- social_links (JSON)
+- bio (text)
+- verification_video_url (string)
+- video_timestamp (timestamp)
+- application_status (Pending, Approved, Rejected)
+- rejection_reason (text)
+- submitted_at (timestamp)
+- reviewed_at (timestamp)
+- reviewed_by_admin_id (foreign key)
+
+#### 5.3.3 Creator Subscription Pricing Table
+- pricing_id (primary key)
+- creator_id (foreign key)
+- subscription_price (decimal)
+- currency (string)
+- is_active (boolean)
+- created_at (timestamp)
+- updated_at (timestamp)
+
+#### 5.3.4 Subscriptions Table
+- subscription_id (primary key)
+- user_id (foreign key)
+- creator_id (foreign key)
+- subscription_price (decimal)
+- start_date (timestamp)
+- expiry_date (timestamp)
+- status (Active, Expired, Cancelled)
+- auto_renew (boolean)
+- created_at (timestamp)
+- updated_at (timestamp)
+
+#### 5.3.5 Subscription Transactions Table
+- transaction_id (primary key)
+- subscription_id (foreign key)
+- user_id (foreign key)
+- creator_id (foreign key)
+- amount_paid (decimal)
+- platform_commission (decimal, 10% of amount_paid)
+- creator_earnings (decimal, 90% of amount_paid)
+- payment_status (string)
+- transaction_date (timestamp)
+
+#### 5.3.6 Creator Earnings Table
+- earnings_id (primary key)
+- creator_id (foreign key)
+- total_earnings (decimal)
+- pending_payout (decimal)
+- paid_out (decimal)
+- last_updated (timestamp)
+
+#### 5.3.7 Payout Requests Table
+- payout_request_id (primary key)
+- creator_id (foreign key)
+- amount_requested (decimal)
+- request_status (Pending, Approved, Rejected, Paid)
+- requested_at (timestamp)
+- processed_at (timestamp)
+- processed_by_admin_id (foreign key)
+
+#### 5.3.8 Admin Commission Tracking Table
+- commission_id (primary key)
+- transaction_id (foreign key)
+- admin_id (foreign key)
+- commission_amount (decimal)
+- recorded_at (timestamp)
+
+#### 5.3.9 Premium Plans Table
+- plan_id (primary key)
+- plan_name (string)
+- price (decimal)
+- currency (string)
+- duration_days (integer)
+- features (JSON)
+- is_active (boolean)
+- created_at (timestamp)
+- updated_at (timestamp)
+
+#### 5.3.10 Premium Subscriptions Table
+- premium_subscription_id (primary key)
+- user_id (foreign key)
+- plan_id (foreign key)
+- purchase_date (timestamp)
+- expiry_date (timestamp)
+- status (Active, Expired, Cancelled)
+- created_at (timestamp)
+- updated_at (timestamp)
+
+#### 5.3.11 Locked Content Table
+- content_id (primary key)
+- creator_id (foreign key)
+- content_type (Video, Image, Text, etc.)
+- content_url (string)
+- title (string)
+- description (text)
+- is_locked (boolean)
+- created_at (timestamp)
+
+#### 5.3.12 Private Call Bookings Table
+- booking_id (primary key)
+- subscriber_id (foreign key)
+- creator_id (foreign key)
+- scheduled_time (timestamp)
+- duration_minutes (integer)
+- status (Scheduled, Completed, Cancelled)
+- created_at (timestamp)
 
 ## 6. Legal Pages Content
 
@@ -576,3 +909,20 @@ A modern, privacy-first random video chat web application that enables anonymous
 - Appeal process
 - Resources for support and assistance
 - Contact information for safety concerns
+
+### 6.4 Creator Program Terms & Conditions Content
+- Creator Program overview and purpose
+- Eligibility requirements for creators
+- Application and verification process
+- Creator responsibilities and obligations
+- Content guidelines and standards
+- Monetization policies and revenue sharing (90% creator, 10% platform)
+- Subscription pricing guidelines
+- Payout terms and conditions
+- Intellectual property rights for creator content
+- Prohibited activities for creators
+- Account suspension and termination policies
+- Dispute resolution for creators
+- Platform commission structure
+- Creator support and resources
+- Contact information for creator inquiries
