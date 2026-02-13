@@ -2762,3 +2762,25 @@ See `HINDI_UI_GUIDE.md` for:
 
 ---
 
+
+## Profile Page Logout Button
+
+### Implementation
+- ✅ Added logout button to ProfilePage header
+- ✅ Positioned on the right side of header (opposite to Back button)
+- ✅ Imported LogOut icon from lucide-react
+- ✅ Created handleLogout function with Supabase auth.signOut()
+- ✅ Added success/error toast notifications
+- ✅ Redirects to home page after logout
+- ✅ Responsive design: shows icon + text on desktop, icon only on mobile
+- ✅ Styled with outline variant and destructive hover effect
+
+### Features
+- Clean logout functionality with proper error handling
+- Toast notification on successful logout
+- Automatic redirect to homepage
+- Responsive text (hidden on mobile, visible on desktop)
+- Destructive hover styling for clear visual feedback
+
+---
+

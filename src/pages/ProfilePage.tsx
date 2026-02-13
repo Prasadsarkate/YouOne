@@ -7,7 +7,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/com
 import { Badge } from '@/components/ui/badge';
 import { useAuth } from '@/contexts/AuthContext';
 import { supabase, AVATAR_BUCKET } from '@/lib/supabase';
-import { Video, User as UserIcon, Upload, X, Plus, ArrowLeft, Camera, Loader2 } from 'lucide-react';
+import { Video, User as UserIcon, Upload, X, Plus, ArrowLeft, Camera, Loader2, LogOut } from 'lucide-react';
 import { useToast } from '@/hooks/use-toast';
 import { Alert, AlertDescription } from '@/components/ui/alert';
 
@@ -227,6 +227,24 @@ const ProfilePage: React.FC = () => {
     }
   };
 
+  const handleLogout = async () => {
+    try {
+      await supabase.auth.signOut();
+      toast({
+        title: 'Logged Out',
+        description: 'You have been successfully logged out.',
+      });
+      navigate('/');
+    } catch (error) {
+      console.error('Error logging out:', error);
+      toast({
+        title: 'Logout Failed',
+        description: 'Failed to log out. Please try again.',
+        variant: 'destructive',
+      });
+    }
+  };
+
   if (!user) {
     return null;
   }
@@ -248,6 +266,14 @@ const ProfilePage: React.FC = () => {
             </div>
             <h1 className="text-xl font-bold gradient-text">RandomChat</h1>
           </div>
+          <Button 
+            variant="outline" 
+            onClick={handleLogout}
+            className="gap-2 hover:bg-destructive/10 hover:text-destructive hover:border-destructive"
+          >
+            <LogOut className="w-4 h-4" />
+            <span className="hidden md:inline">Logout</span>
+          </Button>
         </div>
       </header>
 
