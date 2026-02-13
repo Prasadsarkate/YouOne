@@ -280,7 +280,15 @@ A modern, privacy-first random video chat web application that enables anonymous
 - Guest mode option with time and match limitations
 - Role-based access control (User, Creator, Admin)
 
-### 3.4 Profile Management
+### 3.4 Default Admin Account
+- Pre-configured admin user account:
+  - Email: prasadsarkate9699@gmail.com
+  - Password: Prasad@9765
+  - Role: Admin
+- Admin account created during initial system setup
+- Full admin panel access granted to this account
+
+### 3.5 Profile Management
 - Avatar upload functionality
 - Nickname setting and editing
 - Interests/tags input and management
@@ -288,7 +296,7 @@ A modern, privacy-first random video chat web application that enables anonymous
 - Profile information editing and saving
 - Verified Creator badge display for approved creators
 
-### 3.5 Creator Account System
+### 3.6 Creator Account System
 - Separate creator registration
 - Creator profile with enhanced features
 - Content creation capabilities
@@ -299,9 +307,9 @@ A modern, privacy-first random video chat web application that enables anonymous
 - Earnings tracking and payout requests
 - Locked content and private video call features for subscribers
 
-### 3.6 Creator Program & Verification System
+### 3.7 Creator Program & Verification System
 
-#### 3.6.1 Join Creator Program
+#### 3.7.1 Join Creator Program
 - Join Creator Program button visible in user profile for eligible users
 - Multi-step onboarding flow:
   1. Terms & Conditions acceptance page
@@ -311,15 +319,15 @@ A modern, privacy-first random video chat web application that enables anonymous
 - Timestamp and date overlay on verification video
 - Application submission to admin for review
 
-#### 3.6.2 Verification Badge
+#### 3.7.2 Verification Badge
 - Blue/gold Verified Creator badge awarded upon admin approval
 - Badge displayed on creator profile page
 - Badge displayed during video chats
 - Badge visible to all users viewing creator content
 
-### 3.7 Admin Panel System
+### 3.8 Admin Panel System
 
-#### 3.7.1 Admin Dashboard
+#### 3.8.1 Admin Dashboard
 - Secure access restricted to admin roles only
 - Real-time statistics display:
   - Total users count
@@ -328,7 +336,7 @@ A modern, privacy-first random video chat web application that enables anonymous
   - Pending creator applications count
 - Quick navigation to all admin management sections
 
-#### 3.7.2 User Management
+#### 3.8.2 User Management
 - View all registered users in searchable table
 - User details display (name, email, role, status, registration date)
 - Role modification functionality:
@@ -339,7 +347,7 @@ A modern, privacy-first random video chat web application that enables anonymous
 - Suspend user functionality with duration selection
 - User activity and action logs
 
-#### 3.7.3 Premium Management
+#### 3.8.3 Premium Management
 - Premium subscribers table with complete transaction details:
   - User information
   - Plan name
@@ -351,7 +359,7 @@ A modern, privacy-first random video chat web application that enables anonymous
 - Search and filter by user, plan, date range
 - Export functionality for reports
 
-#### 3.7.4 Creator Approval System
+#### 3.8.4 Creator Approval System
 - Dedicated section for reviewing creator applications
 - Application details view:
   - Applicant personal information
@@ -363,21 +371,21 @@ A modern, privacy-first random video chat web application that enables anonymous
 - Application status tracking (Pending, Approved, Rejected)
 - Notification system to inform applicants of decision
 
-#### 3.7.5 Security & Access Control
+#### 3.8.5 Security & Access Control
 - Admin-only URL protection (/admin)
 - Automatic redirection for non-admin users attempting to access admin panel
 - Secure authentication and authorization checks
 - Activity logging for all admin actions
 
-### 3.8 Subscription & Monetization System
+### 3.9 Subscription & Monetization System
 
-#### 3.8.1 Creator Subscription Pricing
+#### 3.9.1 Creator Subscription Pricing
 - Creators can set their own monthly subscription price
 - Price management interface in Creator Dashboard
 - Currency support (configurable)
 - Price change history tracking
 
-#### 3.8.2 User Subscription Flow
+#### 3.9.2 User Subscription Flow
 - Subscribe button visible on creator profiles
 - Subscription payment processing
 - Revenue split logic:
@@ -386,7 +394,7 @@ A modern, privacy-first random video chat web application that enables anonymous
 - Subscription status tracking (Active, Expired, Cancelled)
 - Auto-renewal functionality
 
-#### 3.8.3 Creator Earnings & Payouts
+#### 3.9.3 Creator Earnings & Payouts
 - Earnings dashboard showing:
   - Total revenue
   - Platform commission (10%)
@@ -397,15 +405,15 @@ A modern, privacy-first random video chat web application that enables anonymous
 - Payout request processing by admin
 - Transaction history and records
 
-#### 3.8.4 Locked Content & Private Calls
+#### 3.9.4 Locked Content & Private Calls
 - Creators can offer locked content to subscribers only
 - Private video call scheduling for subscribers
 - Access control based on subscription status
 - Subscriber-only features and benefits
 
-### 3.9 Chat Modes
+### 3.10 Chat Modes
 
-#### 3.9.1 Duo Chat Mode (One-on-One)
+#### 3.10.1 Duo Chat Mode (One-on-One)
 - Default mode for random video chat
 - Connects only two users at a time
 - Skip button connects to a new single user only
@@ -413,7 +421,7 @@ A modern, privacy-first random video chat web application that enables anonymous
 - Clear visual indication when Duo Chat mode is active
 - Available for both guest and logged-in users (subject to guest limitations)
 
-#### 3.9.2 Group Chat Mode
+#### 3.10.2 Group Chat Mode
 - Separate mode accessible via dedicated Group Chat button
 - Users can share unique room IDs to join the same group session
 - Multiple users can connect in the same video chat room
@@ -422,7 +430,7 @@ A modern, privacy-first random video chat web application that enables anonymous
 - Clear visual indication when Group Chat mode is active
 - Available for both guest and logged-in users (subject to guest limitations)
 
-### 3.10 Video Communication
+### 3.11 Video Communication
 - Peer-to-peer video and audio connection using WebRTC
 - Low-latency real-time communication
 - Split-screen video layout (Duo mode)
@@ -431,13 +439,13 @@ A modern, privacy-first random video chat web application that enables anonymous
 - Verified Creator badge displayed during video chats
 - All basic video features FREE for logged-in users
 
-### 3.11 Connection Management
+### 3.12 Connection Management
 - Skip button correctly disconnects current user and connects to only one new user
 - Prevents multiple users from connecting simultaneously in Duo mode
 - Proper session cleanup when user skips or disconnects
 - Match counter increments with each new connection for guest users
 
-### 3.12 Privacy & Safety Controls
+### 3.13 Privacy & Safety Controls
 - Safety First banner displayed on key pages (Home, Profile Creation, Login/Signup, Chat, User Dashboard, Creator Dashboard, Profile Page)
 - Banner auto-dismisses after 5-6 seconds upon page load
 - Blur Video toggle button
@@ -456,7 +464,7 @@ A modern, privacy-first random video chat web application that enables anonymous
 - Block user functionality with immediate effect
 - Privacy settings management
 
-### 3.13 Text Chat
+### 3.14 Text Chat
 - Side-chat overlay with clean chat bubble design
 - Real-time text messaging
 - Message filtering for inappropriate content
@@ -470,7 +478,7 @@ A modern, privacy-first random video chat web application that enables anonymous
   - Other unique animated actions
 - All basic text chat features FREE for logged-in users
 
-### 3.14 Gender Filter Feature
+### 3.15 Gender Filter Feature
 - Gender filter options positioned above the Start button
 - Three filter choices:
   - Male (Premium feature with PRO or Gold badge)
@@ -488,14 +496,14 @@ A modern, privacy-first random video chat web application that enables anonymous
   - Close or dismiss option
 - Premium users can use all gender filter options without restrictions
 
-### 3.15 Interests and Language Matching
+### 3.16 Interests and Language Matching
 - Interests input field on homepage for keyword entry (e.g., Gaming, Music)
 - Language dropdown selector on homepage for language preference selection
 - Matching algorithm prioritizes connecting users with similar interests
 - Matching algorithm prioritizes connecting users with the same language preference
 - Interest-based and language-based matching logic integrated into user connection system
 
-### 3.16 Premium Features
+### 3.17 Premium Features
 - Ad-free experience
 - Priority matching
 - Gender-specific filtering (Male/Female options)
@@ -505,7 +513,7 @@ A modern, privacy-first random video chat web application that enables anonymous
 - Enhanced profile customization
 - Exclusive creator tools
 
-### 3.17 User Interface Elements
+### 3.18 User Interface Elements
 - Status indicators:
   - Real-time active user count
   - Searching status
@@ -528,7 +536,7 @@ A modern, privacy-first random video chat web application that enables anonymous
 - Verified Creator badge component (blue/gold)
 - Subscribe button component on creator profiles
 
-### 3.18 Navigation
+### 3.19 Navigation
 - Top navigation bar with menu items
 - Breadcrumb navigation
 - Quick access sidebar
@@ -638,6 +646,7 @@ A modern, privacy-first random video chat web application that enables anonymous
 - Email-based authentication with email and password
 - User authorization and session management
 - Role-based access control (User, Creator, Admin)
+- Default admin account initialization with email prasadsarkate9699@gmail.com and password Prasad@9765
 - Guest session management with browser session storage
 - Session timer implementation (20-minute countdown)
 - Match counter implementation (5-10 matches tracking)

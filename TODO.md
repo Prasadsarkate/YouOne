@@ -2709,3 +2709,56 @@ CREATE TABLE payout_requests (
 
 ---
 
+
+## Admin User Setup
+
+### Credentials
+- Email: prasadsarkate9699@gmail.com
+- Password: Prasad@9765
+
+### Setup Methods
+
+#### Method 1: Admin Setup Page (Easiest)
+1. Navigate to `/admin-setup`
+2. Follow on-screen instructions in Hindi
+3. Verify email and assign admin role
+
+#### Method 2: Direct SQL
+```sql
+UPDATE profiles SET role = 'admin' WHERE email = 'prasadsarkate9699@gmail.com';
+```
+
+#### Method 3: Supabase Dashboard
+1. Create user in Authentication
+2. Update role in profiles table
+
+See `ADMIN_SETUP.md` for detailed instructions.
+
+---
+
+## Hindi UI Implementation
+
+### Status
+- ✅ AdminSetupPage - Fully implemented in Hindi
+- ⏳ Remaining pages - Need translation (~500-800 strings)
+
+### Approach
+Two options available:
+1. **i18n Library** (react-i18next) - Professional, maintainable
+2. **Direct Replacement** - Quick but less flexible
+
+### Translation Guide
+See `HINDI_UI_GUIDE.md` for:
+- Complete translation mapping (English → Hindi)
+- Implementation examples
+- Testing checklist
+- Best practices
+
+### Key Principles
+- ✅ UI text in Hindi (buttons, labels, messages)
+- ✅ Code comments in English (for developers)
+- ✅ Technical terms in English (WebRTC, API, etc.)
+- ✅ Brand names in English (RandomChat)
+
+---
+

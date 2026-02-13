@@ -13,6 +13,7 @@ import LoginPage from './pages/LoginPage';
 import AdminDashboardPage from './pages/admin/AdminDashboardPage';
 import AdminUsersPage from './pages/admin/AdminUsersPage';
 import AdminCreatorApplicationsPage from './pages/admin/AdminCreatorApplicationsPage';
+import AdminSetupPage from './pages/AdminSetupPage';
 import AdminRoute from './components/auth/AdminRoute';
 import type { ReactNode } from 'react';
 
@@ -88,6 +89,13 @@ const routes: RouteConfig[] = [
     name: 'Safety Guidelines',
     path: '/safety-guidelines',
     element: <SafetyGuidelinesPage />,
+    visible: false,
+  },
+  // Admin Setup (One-time use)
+  {
+    name: 'Admin Setup',
+    path: '/admin-setup',
+    element: <AdminSetupPage />,
     visible: false,
   },
   // Admin Routes (Protected)
