@@ -20,13 +20,16 @@ import {
   ArrowRight,
   Check,
   Star,
+  UserCircle,
 } from 'lucide-react';
 import MatchingPreferences from '@/components/matching/MatchingPreferences';
 import { useMatching } from '@/contexts/MatchingContext';
+import { useAuth } from '@/contexts/AuthContext';
 
 const HomePage: React.FC = () => {
   const navigate = useNavigate();
   const { preferences, setPreferences } = useMatching();
+  const { profile } = useAuth();
   const [showPreferencesDialog, setShowPreferencesDialog] = useState(false);
 
   const features = [
@@ -129,18 +132,48 @@ const HomePage: React.FC = () => {
             <a href="#about" className="text-white/80 hover:text-white transition-colors">
               About
             </a>
-            <Button onClick={() => setShowPreferencesDialog(true)} variant="default">
-              Start Chatting
-            </Button>
+            {profile ? (
+              <Button
+                onClick={() => navigate('/profile')}
+                variant="ghost"
+                className="text-white/80 hover:text-white hover:bg-white/10 gap-2 px-3"
+              >
+                {profile.avatar_url ? (
+                  <img src={profile.avatar_url} alt="Avatar" className="w-5 h-5 rounded-full" />
+                ) : (
+                  <UserCircle className="w-5 h-5" />
+                )}
+                <span>{profile.nickname || 'Profile'}</span>
+              </Button>
+            ) : (
+              <Button onClick={() => setShowPreferencesDialog(true)} variant="default">
+                Start Chatting
+              </Button>
+            )}
           </nav>
-          <Button
-            onClick={() => setShowPreferencesDialog(true)}
-            variant="default"
-            size="sm"
-            className="md:hidden"
-          >
-            Start
-          </Button>
+          {profile ? (
+            <Button
+              onClick={() => navigate('/profile')}
+              variant="ghost"
+              size="sm"
+              className="md:hidden text-white/80 hover:text-white hover:bg-white/10 gap-2"
+            >
+              {profile.avatar_url ? (
+                <img src={profile.avatar_url} alt="Avatar" className="w-5 h-5 rounded-full" />
+              ) : (
+                <UserCircle className="w-5 h-5" />
+              )}
+            </Button>
+          ) : (
+            <Button
+              onClick={() => setShowPreferencesDialog(true)}
+              variant="default"
+              size="sm"
+              className="md:hidden"
+            >
+              Start
+            </Button>
+          )}
         </div>
       </header>
 
@@ -162,7 +195,15 @@ const HomePage: React.FC = () => {
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <Button
-              onClick={() => setShowPreferencesDialog(true)}
+              onClick={() => {
+                if (profile) {
+                  // Logged-in users go directly to chat
+                  navigate('/chat', { state: { skipIntro: true } });
+                } else {
+                  // Guest users see preferences dialog first
+                  setShowPreferencesDialog(true);
+                }
+              }}
               size="lg"
               className="text-lg px-8 py-6 shadow-xl"
             >
@@ -227,7 +268,7 @@ const HomePage: React.FC = () => {
                       Upgrade to Premium
                     </Button>
                     <Button
-                      onClick={() => navigate('/chat')}
+                      onClick={() => navigate('/chat', { state: { skipIntro: profile ? true : false } })}
                       variant="outline"
                       className="border-2 border-yellow-500/50 hover:bg-yellow-500/10 font-semibold px-6 py-6 rounded-xl"
                     >
@@ -453,7 +494,7 @@ const HomePage: React.FC = () => {
             onPreferencesSet={(interests, language) => {
               setPreferences({ interests, language });
               setShowPreferencesDialog(false);
-              navigate('/chat');
+              navigate('/chat', { state: { skipIntro: profile ? true : false } });
             }}
           />
         </DialogContent>

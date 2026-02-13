@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useCallback } from 'react';
+import { useLocation } from 'react-router-dom';
 import { usePeer } from '@/hooks/use-peer';
 import { useGroupPeer } from '@/hooks/use-group-peer';
 import { useAuth } from '@/contexts/AuthContext';
@@ -39,6 +40,7 @@ import { calculateMatchScore, getSharedInterests } from '@/lib/matching';
 type ChatMode = 'duo' | 'group';
 
 const ChatPage: React.FC = () => {
+  const location = useLocation();
   const { profile } = useAuth();
   const { preferences, setPreferences, syncWithProfile } = useMatching();
   const { toast } = useToast();
@@ -52,6 +54,9 @@ const ChatPage: React.FC = () => {
     formatTime 
   } = useSessionTimer();
   const [chatMode, setChatMode] = useState<ChatMode>('duo');
+  
+  // Check if we should skip intro (from HomePage navigation)
+  const skipIntro = location.state?.skipIntro || false;
 
   // Sync preferences with profile when user logs in
   useEffect(() => {
@@ -171,6 +176,12 @@ const ChatPage: React.FC = () => {
       return;
     }
 
+    // Skip intro if coming from HomePage as logged-in user
+    if (skipIntro) {
+      setProfileDialogOpen(false);
+      return;
+    }
+
     const savedName = localStorage.getItem('randomchat_username');
     const savedGender = localStorage.getItem('randomchat_gender') as 'male' | 'female' | null;
     
@@ -185,10 +196,10 @@ const ChatPage: React.FC = () => {
       // Auto-start camera if profile exists and not logged in
       checkCameraPermissionAndStart();
     } else {
-      // Show profile dialog only if no saved data AND not logged in
+      // Show profile dialog only if no saved data AND not logged in AND not skipIntro
       setProfileDialogOpen(true);
     }
-  }, [profile, checkCameraPermissionAndStart]);
+  }, [profile, skipIntro, checkCameraPermissionAndStart]);
 
   // Auto-start camera for logged-in users
   useEffect(() => {

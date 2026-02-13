@@ -163,6 +163,28 @@
   - [x] Check TermsOfServicePage has "Terms of Service" title
   - [x] Check SafetyGuidelinesPage has "Safety Guidelines" title
   - [x] Check LoginPage has "RandomChat" and login/signup tabs
+- [x] Dynamic Header on HomePage Based on Login Status
+  - [x] Import useAuth hook to access profile state
+  - [x] Add UserCircle icon import for avatar fallback
+  - [x] Replace "Start Chatting" button with Profile button when logged in
+  - [x] Show user avatar or UserCircle icon in Profile button
+  - [x] Display user nickname in Profile button
+  - [x] Profile button navigates to /profile page
+  - [x] Keep "Start Chatting" button for non-logged-in users
+  - [x] Apply ghost variant with hover effects for Profile button
+  - [x] Match text-white/80 color and hover:text-white styling
+  - [x] Implement same logic for mobile header button
+- [x] Skip Intro for Logged-in Users on HomePage
+  - [x] Update "Start Chatting Now" button to check profile state
+  - [x] Navigate to /chat with skipIntro state for logged-in users
+  - [x] Show preferences dialog for guest users
+  - [x] Update "Try Free Version" button to pass skipIntro state
+  - [x] Update preferences dialog navigation to pass skipIntro state
+  - [x] Import useLocation in ChatPage to read navigation state
+  - [x] Add skipIntro flag extraction from location.state
+  - [x] Update profile dialog useEffect to check skipIntro flag
+  - [x] Skip profile dialog if skipIntro is true
+  - [x] Maintain existing logic for localStorage and profile checks
 - [x] Disable Auto-Popups for Logged-in Users
   - [x] Never show "Welcome to RandomChat" dialog for logged-in users
   - [x] Add profile check at start of profile dialog useEffect
@@ -1806,6 +1828,324 @@ useEffect(() => {
 □ All buttons same height (h-8)
 □ Avatar or UserCircle icon displays correctly
 □ Nickname displays in Profile button
+
+---
+
+## Dynamic HomePage Header Based on Login Status
+
+### Problem Statement
+
+The HomePage header was static and didn't reflect the user's authentication state. Users who were logged in still saw the "Start Chatting" button instead of a personalized Profile button, creating a disconnected experience between the Home and Chat pages.
+
+### Requirements
+
+1. **Dynamic Header Transition**: Replace "Start Chatting" button with Profile button when user is logged in
+2. **State Persistence**: Sync login status across Home and Chat pages using AuthContext
+3. **Skip Intro for Logged-in Users**: Direct navigation to active chat without popups
+4. **Consistent Styling**: Profile button aligned with Features/About links
+
+### Implementation
+
+#### 1. HomePage Header - Dynamic Button Rendering
+
+**Added Imports:**
+```typescript
+import { useAuth } from '@/contexts/AuthContext';
+import { UserCircle } from 'lucide-react';
+```
+
+**Desktop Header Logic:**
+```tsx
+<nav className="hidden md:flex items-center gap-6">
+  <a href="#features" className="text-white/80 hover:text-white transition-colors">
+    Features
+  </a>
+  <a href="#pricing" className="text-white/80 hover:text-white transition-colors">
+    Pricing
+  </a>
+  <a href="#about" className="text-white/80 hover:text-white transition-colors">
+    About
+  </a>
+  {profile ? (
+    <Button
+      onClick={() => navigate('/profile')}
+      variant="ghost"
+      className="text-white/80 hover:text-white hover:bg-white/10 gap-2 px-3"
+    >
+      {profile.avatar_url ? (
+        <img src={profile.avatar_url} alt="Avatar" className="w-5 h-5 rounded-full" />
+      ) : (
+        <UserCircle className="w-5 h-5" />
+      )}
+      <span>{profile.nickname || 'Profile'}</span>
+    </Button>
+  ) : (
+    <Button onClick={() => setShowPreferencesDialog(true)} variant="default">
+      Start Chatting
+    </Button>
+  )}
+</nav>
+```
+
+**Mobile Header Logic:**
+```tsx
+{profile ? (
+  <Button
+    onClick={() => navigate('/profile')}
+    variant="ghost"
+    size="sm"
+    className="md:hidden text-white/80 hover:text-white hover:bg-white/10 gap-2"
+  >
+    {profile.avatar_url ? (
+      <img src={profile.avatar_url} alt="Avatar" className="w-5 h-5 rounded-full" />
+    ) : (
+      <UserCircle className="w-5 h-5" />
+    )}
+  </Button>
+) : (
+  <Button
+    onClick={() => setShowPreferencesDialog(true)}
+    variant="default"
+    size="sm"
+    className="md:hidden"
+  >
+    Start
+  </Button>
+)}
+```
+
+**Styling Details:**
+- **Variant**: `ghost` - Transparent background with hover effect
+- **Colors**: `text-white/80` with `hover:text-white` - Matches navigation links
+- **Hover**: `hover:bg-white/10` - Subtle background on hover
+- **Spacing**: `gap-2 px-3` - Consistent with other header elements
+- **Icon Size**: `w-5 h-5` - Matches navigation icon sizing
+- **Avatar**: Rounded full with 5x5 size for compact display
+
+#### 2. Skip Intro for Logged-in Users
+
+**Hero Section "Start Chatting Now" Button:**
+```tsx
+<Button
+  onClick={() => {
+    if (profile) {
+      // Logged-in users go directly to chat
+      navigate('/chat', { state: { skipIntro: true } });
+    } else {
+      // Guest users see preferences dialog first
+      setShowPreferencesDialog(true);
+    }
+  }}
+  size="lg"
+  className="text-lg px-8 py-6 shadow-xl"
+>
+  Start Chatting Now
+  <ArrowRight className="ml-2 w-5 h-5" />
+</Button>
+```
+
+**Other Navigation Buttons:**
+```tsx
+// Try Free Version button
+<Button
+  onClick={() => navigate('/chat', { state: { skipIntro: profile ? true : false } })}
+  variant="outline"
+  className="border-2 border-yellow-500/50 hover:bg-yellow-500/10 font-semibold px-6 py-6 rounded-xl"
+>
+  Try Free Version
+</Button>
+
+// Preferences dialog navigation
+<MatchingPreferences
+  onPreferencesSet={(interests, language) => {
+    setPreferences({ interests, language });
+    setShowPreferencesDialog(false);
+    navigate('/chat', { state: { skipIntro: profile ? true : false } });
+  }}
+/>
+```
+
+#### 3. ChatPage - Skip Intro Logic
+
+**Added Imports:**
+```typescript
+import { useLocation } from 'react-router-dom';
+```
+
+**Extract skipIntro Flag:**
+```typescript
+const ChatPage: React.FC = () => {
+  const location = useLocation();
+  const { profile } = useAuth();
+  
+  // Check if we should skip intro (from HomePage navigation)
+  const skipIntro = location.state?.skipIntro || false;
+  
+  // ... rest of component
+}
+```
+
+**Updated Profile Dialog Logic:**
+```typescript
+useEffect(() => {
+  // NEVER show profile dialog for logged-in users
+  if (profile) {
+    setProfileDialogOpen(false);
+    return;
+  }
+
+  // Skip intro if coming from HomePage as logged-in user
+  if (skipIntro) {
+    setProfileDialogOpen(false);
+    return;
+  }
+
+  const savedName = localStorage.getItem('randomchat_username');
+  const savedGender = localStorage.getItem('randomchat_gender');
+  
+  if (savedName && savedGender) {
+    setUserName(savedName);
+    setUserGender(savedGender);
+    setProfileDialogOpen(false);
+    checkCameraPermissionAndStart();
+  } else {
+    // Show profile dialog only if no saved data AND not logged in AND not skipIntro
+    setProfileDialogOpen(true);
+  }
+}, [profile, skipIntro, checkCameraPermissionAndStart]);
+```
+
+### State Persistence Mechanism
+
+**AuthContext Integration:**
+- HomePage uses `const { profile } = useAuth()` to access login state
+- ChatPage uses the same `useAuth()` hook
+- Both pages react to the same profile state changes
+- Login/logout on either page updates both pages automatically
+
+**Flow Diagram:**
+```
+User logs in on ChatPage
+    ↓
+AuthContext.profile updates
+    ↓
+HomePage re-renders with new profile state
+    ↓
+Header shows Profile button instead of Start Chatting
+    ↓
+User navigates to HomePage
+    ↓
+Sees Profile button (state persisted)
+```
+
+### User Experience Flows
+
+#### Guest User on HomePage:
+1. Visits `/` (HomePage)
+2. Sees header: `Features | Pricing | About | [Start Chatting]`
+3. Clicks "Start Chatting Now" button
+4. Sees preferences dialog
+5. Sets interests/language
+6. Navigates to `/chat`
+7. Sees "Welcome to RandomChat" dialog
+8. Enters name/gender
+9. Starts chatting
+
+#### Logged-in User on HomePage:
+1. Visits `/` (HomePage)
+2. Sees header: `Features | Pricing | About | [👤 John]`
+3. Clicks "Start Chatting Now" button
+4. **Directly navigates to `/chat` with skipIntro=true**
+5. **No preferences dialog**
+6. **No welcome dialog**
+7. **Camera auto-starts**
+8. **Immediately ready to chat**
+
+#### User Logs In on ChatPage, Returns to HomePage:
+1. User on ChatPage logs in
+2. AuthContext.profile updates
+3. User clicks browser back or navigates to `/`
+4. HomePage header automatically shows Profile button
+5. "Start Chatting Now" button now skips intro
+6. Seamless experience across pages
+
+### Styling Consistency
+
+**Navigation Links:**
+```css
+text-white/80 hover:text-white transition-colors
+```
+
+**Profile Button:**
+```css
+text-white/80 hover:text-white hover:bg-white/10 gap-2 px-3
+```
+
+**Alignment:**
+- All header items use `items-center` flex alignment
+- Profile button has same height as navigation links
+- Icon and text vertically centered with `gap-2`
+- Padding `px-3` matches other interactive elements
+
+**Visual Hierarchy:**
+```
+[Logo] [Title] | [Features] [Pricing] [About] [Profile/Start Chatting]
+                 ↑ Same color, size, and spacing ↑
+```
+
+### Benefits
+
+✅ **Seamless Experience**: Login state synced across all pages
+✅ **Personalized Header**: Shows user identity when logged in
+✅ **Faster Access**: Logged-in users skip intro popups
+✅ **Consistent Styling**: Profile button matches navigation design
+✅ **Clear Visual Feedback**: Users know their login status at a glance
+✅ **Professional UX**: No redundant dialogs for authenticated users
+✅ **State Persistence**: AuthContext ensures consistent state
+✅ **Responsive Design**: Works on desktop and mobile
+
+### Technical Details
+
+**State Management:**
+- Uses React Context (AuthContext) for global state
+- No localStorage needed for login state (handled by Supabase)
+- Profile state automatically syncs across components
+
+**Navigation State:**
+- Uses React Router's `location.state` for skipIntro flag
+- Temporary state that doesn't persist across page refreshes
+- Clean approach without polluting localStorage
+
+**Conditional Rendering:**
+- Simple ternary operators for button switching
+- No complex state management needed
+- React automatically re-renders on profile changes
+
+**Performance:**
+- No additional API calls
+- Leverages existing AuthContext
+- Minimal re-renders due to proper dependency arrays
+
+### Testing Checklist
+
+□ HomePage header shows "Start Chatting" for guests
+□ HomePage header shows Profile button for logged-in users
+□ Profile button displays avatar if available
+□ Profile button displays UserCircle icon as fallback
+□ Profile button displays user nickname
+□ Profile button navigates to /profile page
+□ Profile button styling matches Features/About links
+□ Profile button has proper hover effects
+□ "Start Chatting Now" opens dialog for guests
+□ "Start Chatting Now" navigates directly for logged-in users
+□ No welcome dialog appears for logged-in users from HomePage
+□ No preferences dialog appears for logged-in users
+□ Camera auto-starts for logged-in users
+□ Login on ChatPage updates HomePage header
+□ Logout on ChatPage updates HomePage header
+□ Mobile header shows correct button based on login state
+□ All navigation state passes correctly
+□ skipIntro flag works as expected
 
 ---
 
