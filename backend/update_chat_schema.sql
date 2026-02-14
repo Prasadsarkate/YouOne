@@ -1,0 +1,18 @@
+-- Add Profile fields to users table
+ALTER TABLE users ADD COLUMN IF NOT EXISTS avatar_url VARCHAR(255) DEFAULT NULL;
+ALTER TABLE users ADD COLUMN IF NOT EXISTS interests JSON DEFAULT NULL;
+ALTER TABLE users ADD COLUMN IF NOT EXISTS gender ENUM('male', 'female', 'other') DEFAULT NULL;
+ALTER TABLE users ADD COLUMN IF NOT EXISTS language VARCHAR(10) DEFAULT 'en';
+
+-- Create Waiting Room table for Chat Signaling
+CREATE TABLE IF NOT EXISTS waiting_room (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    peer_id VARCHAR(255) NOT NULL,
+    user_id INT DEFAULT NULL,
+    is_connected BOOLEAN DEFAULT FALSE,
+    interests JSON DEFAULT NULL,
+    language VARCHAR(10) DEFAULT 'en',
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    last_heartbeat TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+    FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE SET NULL
+);

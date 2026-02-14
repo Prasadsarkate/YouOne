@@ -1,0 +1,63 @@
+{
+    "app": {
+        "title": "RandomChat",
+        "tagline": "Connect with strangers globally",
+        "welcome": "RandomChat में आपका स्वागत है",
+        "description": "दुनिया भर के लोगों से जुड़ें और नए दोस्त बनाएं।"
+    },
+    "nav": {
+        "home": "होम",
+        "chat": "चैट",
+        "profile": "प्रोफ़ाइल",
+        "settings": "सेटिंग्स",
+        "login": "लॉगिन",
+        "signup": "साइनअप",
+        "logout": "लॉगआउट",
+        "dashboard": "डैशबोर्ड",
+        "admin": "एडमिन",
+        "creator": "क्रिएटर"
+    },
+    "action": {
+        "startChatting": "चैट शुरू करें",
+        "skip": "स्किप करें",
+        "next": "अगला",
+        "connect": "कनेक्ट करें",
+        "disconnect": "डिस्कनेक्ट करें",
+        "send": "भेजें",
+        "cancel": "रद्द करें",
+        "save": "सहेजें",
+        "edit": "संपादित करें",
+        "delete": "हटाएं",
+        "confirm": "पुष्टि करें",
+        "back": "वापस"
+    },
+    "status": {
+        "connecting": "कनेक्ट हो रहा है...",
+        "connected": "कनेक्ट हो गया",
+        "disconnected": "डिस्कनेक्ट हो गया",
+        "searching": "साथी खोज रहे हैं...",
+        "waiting": "प्रतीक्षा कर रहे हैं..."
+    },
+    "auth": {
+        "email": "ईमेल",
+        "password": "पासवर्ड",
+        "forgotPassword": "पासवर्ड भूल गए?",
+        "dontHaveAccount": "खाता नहीं है?",
+        "createAccount": "खाता बनाएं",
+        "alreadyHaveAccount": "पहले से खाता है?",
+        "signIn": "साइन इन करें"
+    },
+    "profile": {
+        "editProfile": "प्रोफ़ाइल संपादित करें",
+        "interests": "रुचियां",
+        "language": "भाषा",
+        "bio": "परिचय",
+        "gender": "लिंग"
+    },
+    "features": {
+        "premium": "प्रीमियम",
+        "upgrade": "अपग्रेड करें",
+        "genderFilter": "लिंग फ़िल्टर",
+        "adFree": "विज्ञापन मुक्त"
+    }
+}

@@ -1,0 +1,63 @@
+{
+    "app": {
+        "title": "RandomChat",
+        "tagline": "Connect with strangers globally",
+        "welcome": "Welcome to RandomChat",
+        "description": "Connect with people around the world and make new friends."
+    },
+    "nav": {
+        "home": "Home",
+        "chat": "Chat",
+        "profile": "Profile",
+        "settings": "Settings",
+        "login": "Login",
+        "signup": "Signup",
+        "logout": "Logout",
+        "dashboard": "Dashboard",
+        "admin": "Admin",
+        "creator": "Creator"
+    },
+    "action": {
+        "startChatting": "Start Chatting",
+        "skip": "Skip",
+        "next": "Next",
+        "connect": "Connect",
+        "disconnect": "Disconnect",
+        "send": "Send",
+        "cancel": "Cancel",
+        "save": "Save",
+        "edit": "Edit",
+        "delete": "Delete",
+        "confirm": "Confirm",
+        "back": "Back"
+    },
+    "status": {
+        "connecting": "Connecting...",
+        "connected": "Connected",
+        "disconnected": "Disconnected",
+        "searching": "Searching for partner...",
+        "waiting": "Waiting..."
+    },
+    "auth": {
+        "email": "Email",
+        "password": "Password",
+        "forgotPassword": "Forgot Password?",
+        "dontHaveAccount": "Don't have an account?",
+        "createAccount": "Create Account",
+        "alreadyHaveAccount": "Already have an account?",
+        "signIn": "Sign In"
+    },
+    "profile": {
+        "editProfile": "Edit Profile",
+        "interests": "Interests",
+        "language": "Language",
+        "bio": "Bio",
+        "gender": "Gender"
+    },
+    "features": {
+        "premium": "Premium",
+        "upgrade": "Upgrade",
+        "genderFilter": "Gender Filter",
+        "adFree": "Ad-free"
+    }
+}
